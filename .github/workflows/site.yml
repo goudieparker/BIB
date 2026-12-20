@@ -1,0 +1,47 @@
+name: Publish website
+on:
+  push: { branches: [main], paths: ['site.tgz', 'web/**', 'docs/**', '.github/workflows/site.yml'] }
+  schedule: [{ cron: '20 7 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # An update can arrive as one file, site.tgz: unpack it over web/ and docs/, commit the result, remove the archive.
+      - name: Unpack an uploaded update
+        if: hashFiles('site.tgz') != ''
+        run: |
+          tar -tzf site.tgz | grep -qx web/build.mjs
+          rm -rf web docs
+          tar -xzf site.tgz web docs README.md
+          rm site.tgz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -m "Update website files" && git push
+      # The app's public, read-only key: it ships inside the app and can only see what a signed-out visitor sees.
+      - run: node web/build.mjs
+        env:
+          SUPABASE_URL: https://adgtleqnayvuggnzluho.supabase.co
+          SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFkZ3RsZXFuYXl2dWdnbnpsdWhvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU1NDM2OTIsImV4cCI6MjEwMTExOTY5Mn0.i22P3LIz-CGdkjmkZWpL40WkbCmr45_v7ZXP78BTwZQ
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web/dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      # GitHub pauses nightly runs in a repo with no commits for 60 days, so leave one small commit a month.
+      - name: Monthly sign of life
+        if: github.event_name == 'schedule'
+        run: |
+          month=$(date -u +%Y-%m)
+          if [ "$(cat last-refresh.txt 2>/dev/null)" != "$month" ]; then
+            echo "$month" > last-refresh.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add last-refresh.txt && git commit -m "Monthly refresh marker" && git push
+          fi
