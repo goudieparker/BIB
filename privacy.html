@@ -110,7 +110,7 @@
 
 <div class="topbar">
   <span class="mark">BIB</span>
-  <span class="updated">Updated Oct 15, 2026</span>
+  <span class="updated">Updated Dec 26, 2026</span>
 </div>
 
 <main>
@@ -125,7 +125,7 @@
     <ul>
       <li><strong>Account:</strong> your email address and a password. The password is stored only in scrambled (hashed) form; we never see it.</li>
       <li><strong>Profile and settings:</strong> a display name (it starts as the first part of your email address, and you can change it), your home location (a ZIP code you type, or your phone's location at the moment you choose "use my location"), your time zone, search radius, alert preferences, and the sports, distances and states you pick for race alerts.</li>
-      <li><strong>Your races and activity:</strong> the races you watch, whether you've registered, dates you confirm yourself, race results, times and notes, and training plans.</li>
+      <li><strong>Your races and activity:</strong> the races you watch, whether you've registered, dates you confirm yourself, race results (such as time, bib number, entry fee and notes), and training plans.</li>
       <li><strong>Registration profile (optional):</strong> if you choose to save one, the details race sign-up forms usually ask for: your name, date of birth, gender, phone number, mailing address, emergency contact (name, phone and relationship) and shirt size. You can leave any of it blank. This is sensitive, so it is kept separate from the rest and used only as described below.</li>
       <li><strong>Photos:</strong> medal photos and photos you attach to a race result.</li>
       <li><strong>Things you send us:</strong> race reports, races you add, feature suggestions, and emails to support.</li>
@@ -133,15 +133,26 @@
     <h3>What is collected automatically</h3>
     <ul>
       <li><strong>Device and app details:</strong> a push notification token (if you turn on notifications), your device model, iOS version and the app version.</li>
-      <li><strong>Usage:</strong> which screens you open, when you sign in, and actions such as watching a race, using filters or sorting, and tapping a registration link.</li>
+      <li><strong>Usage:</strong> which screens you open, when you sign in, and actions such as watching a race, using filters or sorting, and tapping a registration link. If you use Apple Health with BIB, this records that you used the feature, never anything about your workouts.</li>
       <li><strong>Crash and error reports:</strong> when the app hits a problem, a report with the device and app details, what the app was doing, and your account ID (a random number, not your name or email). Some reports also carry occasional performance timings. It never includes your name, email or password.</li>
       <li><strong>Connection details:</strong> your IP address and basic request details whenever the app contacts our servers. The same happens when the app checks for app updates (Expo's update service sees your IP address and the app version), loads a race's logo from the race's own site or its registration platform, or shows a map (Apple Maps).</li>
       <li><strong>"Near me" location:</strong> if you tap Near me, the app reads your phone's location once, only while the app is open. It's used on your phone to sort races and is not sent to be stored. We never use background location and keep no location history.</li>
     </ul>
+    <h3>Apple Health</h3>
+    <p>Connecting Apple Health is optional, and iPhone only. If you connect it, BIB reads your workouts (type, date, start and finish time, distance, elevation gain and which app recorded them) and their GPS routes. It uses them to show your training, check off your training plan, suggest your past races, and draw your year in review.</p>
+    <ul>
+      <li><strong>It happens on your phone.</strong> Your workouts and routes are not sent to us or to anyone else. To suggest past races, BIB downloads its race list and compares it with your workouts on your phone.</li>
+      <li><strong>What is saved to your account.</strong> The check mark on a training session, and any race you choose to add to your Records (its name, place, date, distance and finish time, which may come from the workout). Nothing else from Apple Health.</li>
+      <li><strong>What is kept on your phone.</strong> Your Apple Health choices, a list of workouts BIB has already handled, and simplified outlines of your routes so your recaps load faster. The outlines have a shape, a size and an elevation gain but no map location. They are deleted when you tap Stop using Apple Health in BIB's Settings, or when you remove the app.</li>
+      <li><strong>What we never do with it.</strong> We don't use Apple Health information for advertising, marketing or analytics, we don't sell it, and BIB never adds or changes anything in Apple Health.</li>
+      <li><strong>Other apps.</strong> Apps like Strava and Garmin Connect can send workouts to Apple Health if you turn that on in them. BIB reads those from Apple Health only. It never connects to your Strava or Garmin account.</li>
+      <li><strong>Turning it off.</strong> Stop any time in BIB's Settings (Training &amp; recaps), or in your phone's Settings under Health. Races and check marks already saved stay in your account until you delete them.</li>
+    </ul>
+    <p>If you share or screen record a recap, what you share is up to you. Recaps show no map, but someone who knows your area may recognize a route's shape.</p>
     <h3>What we get from others</h3>
     <p>Apple and RevenueCat tell us whether your subscription is active, which plan, and when it renews or ends. We never receive your card or payment details. We don't collect information about you from any other source, and we never read your accounts on other sites.</p>
     <p>Our website's download link (bibregistry.com/get) counts how many times each link was opened, as a total per day and per campaign name (for example "linkedin"). It stores no IP address, cookie or other identifier.</p>
-    <p>Camera, photos, location, notifications and calendar are all optional. The app asks only when you use a feature that needs one, can only see the photos you choose, and you can turn any of them off in your phone's Settings.</p>
+    <p>Camera, photos, location, notifications, calendar and Apple Health are all optional. The app asks only when you use a feature that needs one, can only see the photos you choose, and you can turn any of them off in your phone's Settings.</p>
   </section>
 
   <section>
@@ -200,7 +211,7 @@
     <ul>
       <li>Edit or clear your profile and home location any time in Settings.</li>
       <li>Unwatch races, change alert preferences, or turn race alerts off any time.</li>
-      <li>Turn off notifications, location, camera, photos or calendar access in your phone's Settings.</li>
+      <li>Turn off notifications, location, camera, photos, calendar or Apple Health access in your phone's Settings.</li>
       <li>Delete individual photos, results and training plans in the app, clear any detail of your registration profile (or all of it), or delete your whole account.</li>
       <li>To get a copy of the information we hold about you, or to have it corrected or deleted, email support@bibregistry.com. We'll reply within 30 days.</li>
     </ul>
@@ -212,7 +223,7 @@
       <li>We don't run ads, and we don't sell your data.</li>
       <li>We don't track you across other apps or websites, and we don't use your device's advertising identifier.</li>
       <li>We don't submit race registrations for you, and we don't send your registration profile to race sites.</li>
-      <li>We don't collect your contacts, health or fitness data, microphone audio, or payment card details.</li>
+      <li>We don't collect your contacts, microphone audio, or payment card details. Workouts and routes from Apple Health stay on your phone, as described above.</li>
       <li>We don't use background location or keep a history of where you've been.</li>
       <li>We don't read your photo library beyond the photos you choose to add.</li>
       <li>We don't use third-party advertising or marketing tools in the app.</li>
